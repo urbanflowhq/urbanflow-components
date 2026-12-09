@@ -26,9 +26,9 @@ export function PrimitivesDemo() {
       <div className="flex flex-col gap-3">
         <span className="text-label-xsmall text-texticons-secondary">Spinner</span>
         <div className="flex items-center gap-3">
-          <Spinner />
-          <Spinner className="size-3.5" />
-          <Spinner className="size-5" aria-label="Generating" />
+          {([14, 16, 20, 24, 32] as const).map((size) => (
+            <Spinner key={size} size={size} />
+          ))}
         </div>
       </div>
       <div className="flex w-60 flex-col gap-3">

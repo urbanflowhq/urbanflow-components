@@ -11,6 +11,7 @@ const badgeVariants = cva(
         default: "bg-background-medium text-texticons-primary",
         info: "bg-background-info text-texticons-link-secondary",
         critical: "bg-critical-primary text-texticons-inverse-primary",
+        "critical-light": "bg-background-critical text-critical-primary",
         success: "bg-background-success text-success-primary",
         caution: "bg-background-caution text-caution-heavy",
       },
