@@ -1995,6 +1995,105 @@
       "meta": {
         "version": "1.0.0"
       }
+    },
+    {
+      "name": "activity-row",
+      "type": "registry:ui",
+      "title": "Activity Row",
+      "categories": [
+        "ai"
+      ],
+      "description": "urbanflow Activity Row: one quiet line in the chat transcript for something the person did in the UI (opened a model, started a run, cleared the chat). Not an agent step (use AI Trace) and never sent to the model. state running (Loader) / done / offer (something changed: action such as Re-run, optional link) / failed (caution). Optional action, link and onDismiss.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/spinner.json",
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/activity-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "checkpoint",
+      "type": "registry:ui",
+      "title": "Checkpoint",
+      "categories": [
+        "ai"
+      ],
+      "description": "urbanflow Checkpoint: marks a finished simulation in the transcript, a point the conversation can refer back to. runId in DM Mono (it is what query_results takes), detail, and a rule. Only for simulations, not every tool call.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/checkpoint.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "artifact-card",
+      "type": "registry:ui",
+      "title": "Artifact Card",
+      "categories": [
+        "ai"
+      ],
+      "description": "urbanflow Artifact Card: a file the agent made, shown where it was made. 176px preview (page, image, text in DM Mono, or none with a notice), title, path and a secondary Open (a chat can hold several, so the view keeps one primary).",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/button.json",
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/artifact-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "output-console",
+      "type": "registry:ui",
+      "title": "Output Console",
+      "categories": [
+        "ai"
+      ],
+      "description": "urbanflow Output Console: one dark console for everything that prints, a Python script in chat or an EnergyPlus / workflow run in Runs. Header with engine icon and name, status Badge (waiting / running / done / failed) and Copy; output in DM Mono that follows the end while running. Set a max height with className (max-h-64 in chat). Stop lives on the composer, not here.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/badge.json",
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/output-console.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
     }
   ]
 }
