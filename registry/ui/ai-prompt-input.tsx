@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { AddIcon, ArrowUpStraightIcon, CheckIcon, ChevronDownIcon, StopIcon } from "@urbanflow/icons"
+import { AddIcon, CheckIcon, ChevronDownIcon } from "@urbanflow/icons"
 
 import { cn } from "@/lib/utils"
 import {
@@ -15,6 +15,7 @@ import {
 import { Button } from "@/registry/ui/button"
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/registry/ui/command"
 import { IconButton } from "@/registry/ui/icon-button"
+import { SendButton } from "@/registry/ui/send-button"
 
 type AIPromptInputStatus = "ready" | "submitted" | "streaming" | "error"
 
@@ -252,11 +253,6 @@ function AIPromptInputSelect({
   )
 }
 
-const submitFor = {
-  send: { label: "Send", icon: <ArrowUpStraightIcon /> },
-  stop: { label: "Stop", icon: <StopIcon /> },
-}
-
 function AIPromptInputSubmit({
   status = "ready",
   onStop,
@@ -266,16 +262,12 @@ function AIPromptInputSubmit({
   ...props
 }: Omit<React.ComponentProps<"button">, "children" | "type"> & { status?: AIPromptInputStatus; onStop?: () => void }) {
   const generating = status === "submitted" || status === "streaming"
-  const { label, icon } = submitFor[generating ? "stop" : "send"]
   return (
-    <Button
+    <SendButton
       type="submit"
-      variant="primary"
-      size="icon"
+      stop={generating}
       data-slot="ai-prompt-input-submit"
       data-status={status}
-      aria-label={label}
-      title={label}
       disabled={!generating && disabled}
       className={className}
       onClick={(event) => {
@@ -285,9 +277,7 @@ function AIPromptInputSubmit({
         onStop?.()
       }}
       {...props}
-    >
-      {icon}
-    </Button>
+    />
   )
 }
 

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, CloseIcon, EllipsisHorizontalIcon, PhotoIcon, SendIcon, SmileIcon } from "@urbanflow/icons"
+import { CheckIcon, CloseIcon, EllipsisHorizontalIcon, PhotoIcon, SmileIcon } from "@urbanflow/icons"
 
 import { cn } from "@/lib/utils"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/registry/ui/action-list"
@@ -10,6 +10,7 @@ import { CommentPin } from "@/registry/ui/comment-pin"
 import { EmojiPickerPopover } from "@/registry/ui/emoji-picker"
 import { IconButton } from "@/registry/ui/icon-button"
 import { Photo } from "@/registry/ui/photo"
+import { SendButton } from "@/registry/ui/send-button"
 
 const keepDraftForCallerToReport = () => undefined
 
@@ -220,9 +221,7 @@ function ViewComment({
               <PhotoIcon />
             </IconButton>
           )}
-          <IconButton variant="primary" size="micro" label="Send" disabled={sending || !draft.trim()} onClick={() => void send()}>
-            <SendIcon />
-          </IconButton>
+          <SendButton type="button" disabled={sending || !draft.trim()} onClick={() => void send()} />
         </div>
       </div>
     ))

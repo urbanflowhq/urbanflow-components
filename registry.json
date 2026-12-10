@@ -58,7 +58,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "urbanflow Badge: short status, label or count. default / info / critical / success (done, passed) / caution (warning, needs attention) × label / number / small-number.",
+      "description": "urbanflow Badge: short status, label or count. default / info / critical / critical-light (failed, regression; the light match for success) / success (done, passed) / caution (warning, needs attention) × label / number / small-number.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -745,7 +745,7 @@
       "categories": [
         "comments"
       ],
-      "description": "↪ Comments SendButton: 28px round arrow-up submit button; blue when active, grey when disabled.",
+      "description": "Flow SendButton: 24px round black submit button with an up arrow, for comments and the AI prompt. Hover Background/Inverse-Secondary, focus ring, disabled neutral-20 until there is something to send. stop shows a black circle with a white square while the AI is generating.",
       "files": [
         {
           "path": "registry/ui/send-button.tsx",
@@ -832,7 +832,8 @@
         "https://components.urbanflow.co/r/comment-pin.json",
         "https://components.urbanflow.co/r/emoji-picker.json",
         "https://components.urbanflow.co/r/icon-button.json",
-        "https://components.urbanflow.co/r/photo.json"
+        "https://components.urbanflow.co/r/photo.json",
+        "https://components.urbanflow.co/r/send-button.json"
       ],
       "files": [
         {
@@ -975,7 +976,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "urbanflow Spinner (Figma AILoader): 16px ring, a 90° arc turning every 800ms; static when reduced motion is on. role=status, aria-label defaults to Loading.",
+      "description": "urbanflow Loader (Figma Loader, was AILoader): the one loading spinner. size 14 (chips, tree rows) / 16 (buttons, messages; default) / 20 (toolbars, panel headers) / 24 / 32 (an empty panel or page). Background/Medium track, TextIcons/Primary 90° arc turning every 800ms; static when reduced motion is on. role=status, aria-label defaults to Loading.",
       "registryDependencies": [
         "https://components.urbanflow.co/r/utils.json"
       ],
@@ -986,7 +987,7 @@
         }
       ],
       "meta": {
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     },
     {
@@ -1162,6 +1163,7 @@
         "https://components.urbanflow.co/r/button.json",
         "https://components.urbanflow.co/r/command.json",
         "https://components.urbanflow.co/r/icon-button.json",
+        "https://components.urbanflow.co/r/send-button.json",
         "https://components.urbanflow.co/r/utils.json"
       ],
       "files": [
@@ -1171,7 +1173,7 @@
         }
       ],
       "meta": {
-        "version": "1.2.0"
+        "version": "1.2.1"
       }
     },
     {

@@ -64,6 +64,7 @@ export function CommentsDemo() {
       <div className="flex flex-wrap items-center gap-4">
         <SendButton />
         <SendButton disabled />
+        <SendButton stop />
         <CommentIconButton />
         <CommentIconButton unread />
         <CommentIconButton selected />
