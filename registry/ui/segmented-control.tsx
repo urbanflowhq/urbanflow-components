@@ -12,10 +12,12 @@ function SegmentedControl({
   value,
   defaultValue,
   onValueChange,
+  size = "default",
   className,
   ...props
 }: Omit<React.ComponentProps<"div">, "defaultValue" | "dir"> & {
   options: (string | SegmentedOption)[]
+  size?: "default" | "compact"
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
@@ -25,12 +27,14 @@ function SegmentedControl({
   return (
     <ToggleGroupPrimitive.Root
       data-slot="segmented-control"
+      data-size={size}
       type="single"
       {...(value === undefined ? {} : { value })}
       {...(defaultValue === undefined ? {} : { defaultValue })}
       onValueChange={(v) => v && onValueChange?.(v)}
       className={cn(
-        "inline-flex gap-1 rounded-md bg-background-light p-1 shadow-sm inset-ring inset-ring-stroke-default",
+        "inline-flex rounded-md bg-background-light p-1 inset-ring inset-ring-stroke-subtle",
+        size === "compact" ? "gap-0.5" : "gap-1",
         className
       )}
       {...props}
@@ -41,7 +45,12 @@ function SegmentedControl({
           value={o.value}
           aria-label={o.ariaLabel}
           disabled={o.disabled}
-          className="inline-flex h-8 min-w-8 cursor-pointer items-center justify-center gap-1 rounded-md px-3 text-label-xsmall text-texticons-emphasis outline-none not-disabled:hover:bg-background-medium focus-visible:shadow-focus disabled:cursor-not-allowed disabled:text-texticons-disabled data-[state=on]:bg-background-default data-[state=on]:inset-ring data-[state=on]:inset-ring-stroke-default data-[state=on]:hover:bg-background-default [&_svg]:size-4 [&_svg]:shrink-0"
+          className={cn(
+            "inline-flex cursor-pointer items-center justify-center text-texticons-secondary outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] not-disabled:hover:text-texticons-primary focus-visible:shadow-focus disabled:cursor-not-allowed disabled:text-texticons-disabled data-[state=on]:bg-background-default data-[state=on]:text-texticons-primary data-[state=on]:shadow-xs data-[state=on]:inset-ring data-[state=on]:inset-ring-stroke-default [&_svg]:shrink-0",
+            size === "compact"
+              ? "h-6 min-w-6 gap-1 rounded-sm px-2 text-label-xsmall [&_svg]:size-3.5"
+              : "h-8 min-w-8 gap-1.5 rounded-md px-3 text-label-small [&_svg]:size-4"
+          )}
         >
           {o.icon}
           {o.label != null && <span>{o.label}</span>}

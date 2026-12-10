@@ -216,7 +216,7 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented Control",
-      "description": "urbanflow Segmented Control: 2–4 mutually exclusive options, text or icon.",
+      "description": "urbanflow Segmented Control: 2–4 mutually exclusive options, text or icon. size default (32px options, label/small) or compact (24px options, label/xsmall) for panels and toolbars.",
       "dependencies": [
         "radix-ui"
       ],
@@ -229,6 +229,176 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "urbanflow Chip: a small label for a thing, as a name, an icon, or both. background white (on panels and canvas) / grey (on white cards and rows); icon; showLabel={false} for icon-only chips (the label stays for screen readers and as the tooltip). Chip is static; ChipButton is the clickable version with hover and focus. Use AIContextChip for chat context, Badge for statuses.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "agent-chip",
+      "type": "registry:ui",
+      "title": "Agent Chip",
+      "categories": [
+        "urbanflow"
+      ],
+      "description": "↪ Urbanflow AgentChip: the specialist agent a task was handed to, as a pill in the agent's colour. color is data (the agent's plugin colour), so it is passed in, not a token; ink light / dark flips the text for contrast and is worked out from color when omitted.",
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/agent-chip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "zone-eui-chip",
+      "type": "registry:ui",
+      "title": "Zone EUI Chip",
+      "categories": [
+        "urbanflow"
+      ],
+      "description": "↪ Urbanflow ZoneEuiChip: a zone's predicted EUI under its name on the Energyflow floor plan. color comes from the run's EUI colour scale; value and unit (default kWh/m²/yr). White text fails contrast on the light end of the scale.",
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/zone-eui-chip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "panel-section",
+      "type": "registry:ui",
+      "title": "Panel Section",
+      "description": "urbanflow Panel Section: a titled group inside an analysis panel. Heading (header/xsmall, secondary) with optional subtitle, help and action, above a grey inset card (background-light, radius-lg, shadow-xs). padding default (12/16) or flush for edge-to-edge lists such as Run rows. collapsible adds the chevron.",
+      "dependencies": [
+        "radix-ui",
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/panel-section.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "metric",
+      "type": "registry:ui",
+      "title": "Metric",
+      "description": "urbanflow Metric: a number readout. Value in DM Mono with unit, optional qualifier (· upper bound), info slot, subtext (range or basis) and delta. layout stacked (size large / medium / small) or inline (label left, value right); loading shows the Loader. Empty values show –. MetricDelta: signed change, % badge with arrow, target; tone improvement / regression / neutral.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/badge.json",
+        "https://components.urbanflow.co/r/spinner.json",
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/metric.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "urbanflow Slider: one value or a range along a scale. Stroke-strong track with no filled range, near-black 16px thumb with a white ring, value flag above the thumb while dragging (formatValue). SliderField adds the label and current value, labelPosition top or left.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "legend",
+      "type": "registry:ui",
+      "title": "Legend",
+      "description": "urbanflow Legend: colour key for charts and canvas overlays. type categorical (LegendItem rows: swatch, icon, label, value), ramp (21 chart-ramp stops, sequential or diverging, with min / mid / max labels) or distribution (ramp plus a histogram from bins). container inline or floating (white, radius-lg, shadow-float). Never colour alone: every row and scale end has a label.",
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/legend.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "run-row",
+      "type": "registry:ui",
+      "title": "Run Row",
+      "description": "urbanflow Run Row: one simulation run in a runs list, the same in Urbanflow and Flux. status queued / running (Loader + progress) / completed (click to open, selected when open; optional results) / failed (error line; onDiscard shows Discard on hover in place of the time). Put rows in a Panel Section with padding flush.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/icon-button.json",
+        "https://components.urbanflow.co/r/spinner.json",
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/run-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
     },
     {
       "name": "page-header",
