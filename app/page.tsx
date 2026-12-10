@@ -8,6 +8,7 @@ import { ChartsDemo } from "@/app/demos/charts";
 import { CommentsDemo } from "@/app/demos/comments";
 import { AIDemo } from "@/app/demos/ai";
 import { FluxChatDemo } from "@/app/demos/flux-chat";
+import { GraphReportDemo } from "@/app/demos/graph-report";
 import { AICardsDemo } from "@/app/demos/ai-cards";
 import { AIChatsDemo } from "@/app/demos/ai-chats";
 import { AIMessagesDemo } from "@/app/demos/ai-messages";
@@ -295,6 +296,10 @@ export default function Home() {
 
       <Section title="Activity row, checkpoint, artifact card & output console">
         <FluxChatDemo />
+      </Section>
+
+      <Section title="Graph, playback bar, brief blocks & report">
+        <GraphReportDemo />
       </Section>
 
       <Section title="Shell">
