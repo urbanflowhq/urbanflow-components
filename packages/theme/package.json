@@ -1,6 +1,6 @@
 {
   "name": "@urbanflow/theme",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "urbanflow design tokens for Tailwind v4 and shadcn/ui.",
   "license": "MIT",
   "repository": {
