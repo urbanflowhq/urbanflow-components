@@ -1,5 +1,68 @@
 # @urbanflow/registry
 
+## 1.1.0
+
+### Minor Changes
+
+- 21b4e2b: Flux chat masters as registry items (each starts at meta 1.0.0).
+  
+  - `activity-row`: one quiet transcript line for something the person did in the UI; `state` running / done / offer / failed, optional action, link and dismiss. Replaces Flux `ActivityList`, `ActivityRow` and `LiveJob` rows.
+  - `checkpoint`: a finished simulation in the transcript, run id in DM Mono. Replaces Flux `Checkpoint` and `ai-elements/checkpoint`.
+  - `artifact-card`: a file the agent made, with a page, image, text or no-preview area and a secondary Open. Replaces Flux `ArtifactCard`.
+  - `output-console`: one dark console for chat scripts and Runs, with a status badge and Copy; follows the end while running. Replaces Flux `ScriptConsole` and `ai-elements/terminal`.
+- 6f52b76: Graph, playback bar, brief blocks and report masters as registry items (each starts at meta 1.0.0).
+  
+  - `graph`: `GraphNode` (node, input, compact, unresolved; selected and hover), `GraphStatus` (cached, will re-run, running, updated, failed, blocked), `GraphPort`, `GraphConnector` and `graphEdgeStyle(flow, state)` for custom @xyflow edges (supply, return, relationship, data). Replaces Flux workflow `InputNode` / `StepNode`, `ai-elements/workflow` and the `HvacDiagram` node styling.
+  - `playback-bar`: the Solar panel's time readout, Day and Time sliders, Play / Pause, Play through and Speed. Uses `slider` and `segmented-control`. Replaces Flux solar playback.
+  - `brief-blocks`: `EstimateBlock` (screening or simulated, basis, Metric figures, uncertainty) and `DecisionBlock` (question, default and alternatives, comment). Replaces Flux Brief `BlockView` blocks.
+  - `report`: `ReportRow`, `ReportFileTypeTile` (PDF / DOCX) and `ReportContentsItem`. Replaces the Flux report list rows and contents panel, and Platform report masters.
+- 271f4d7: Flow masters from the 9 Dec design-system sync.
+  
+  Icons: added 17 icons drawn from Tabler at a 1.67px stroke, so apps can stop importing them from Lucide: `GripVerticalIcon`, `PointerIcon`, `FolderIcon`, `FolderOpenIcon`, `FileIcon`, `FileTextIcon`, `FileCodeIcon`, `ExternalLinkIcon`, `WindIcon`, `SunIcon`, `TerminalIcon`, `PrinterIcon`, `PauseIcon`, `MapPinIcon`, `CircleOffIcon`, `CircleDotIcon` and `BoxIcon`. Lucide replacements: `GripVertical`, `MousePointer2`, `Folder`, `FolderOpen`, `File`, `FileText`, `FileCode`, `ExternalLink`, `Wind`, `Sun`, `SquareTerminal`, `Printer`, `Pause`, `MapPin`, `CircleSlash`, `CircleDot`, `Box`. For Lucide `Workflow` use `ParameterIcon`; for `TableOfContents` use `ListIcon`.
+  
+  `FloorIcon` now draws the same box as `BoxIcon` (Figma retired the old floor drawing). The name stays, so nothing breaks; use `BoxIcon` in new code.
+  
+  Registry:
+  
+  - `badge`: new `type="critical-light"` (red text on the light red background), the critical match for `success`. Use it for failed or regressed values.
+  - `spinner` (1.1.0): new `size` prop, `14 | 16 | 20 | 24 | 32` (default 16), with the ring thickness from Figma. Replaces `className="size-…"` overrides.
+  - `send-button`: now 24px and black (was 28px and blue), with the Flow hover, focus and disabled states, and a new `stop` prop that shows the Stop control while the AI is generating. Re-add it.
+  - `ai-prompt-input` (1.2.1): Send / Stop is now the `send-button`. Re-add it.
+  - `view-comment`: the reply box sends with `send-button`. Re-add it.
+- 8cfc915: Flow shared masters from the 10 Dec design-system sync. Seven new registry items, one updated.
+  
+  New (each starts at meta 1.0.0):
+  
+  - `chip`: `Chip` (static) and `ChipButton` (clickable, with hover and focus). `background="white" | "grey"`, `icon`, and `showLabel={false}` for icon-only chips (the label stays for screen readers and becomes the tooltip). Replaces Urbanflow `EntityChip` / `ArchetypeChip`, the air permeability preset buttons, and Flux `KindChip` / `Chip`.
+  - `agent-chip` (Urbanflow only): replaces `AgentChip` in plugin-ai. Pass the agent colour as `color`; the text ink is worked out for contrast, or set `ink`.
+  - `zone-eui-chip` (Urbanflow only): replaces `ZoneEuiChip` in plugin-energyflow. Pass the EUI scale colour as `color` and the band as `value`.
+  - `panel-section`: heading, subtitle, help and action above the grey inset card; `padding="flush"` for lists; `collapsible`. Replaces Urbanflow `BentoSection` / `PanelBento` and Flux `PanelSection`.
+  - `metric` with `MetricDelta`: `layout="stacked"` (`size` large / medium / small) or `"inline"`, unit, qualifier, subtext, info, delta and `loading`. Replaces legacy `Metric`, `BentoFigure`, `LoadStat` and Flux `Metric`.
+  - `slider` with `SliderField`: single or range, value flag while dragging (`formatValue`), label on top or left. Replaces legacy `Slider` and the Flux solar / sky sliders.
+  - `legend` with `LegendItem`: categorical, ramp or distribution, inline or floating. Replaces `ChartLegend`, `EuiLegend`, `DistributionLegend` and Flux `Legend`.
+  - `run-row`: queued, running, completed (selectable, optional results) and failed (Discard on hover). Replaces Urbanflow `RunCard` and Flux `RunList` rows.
+  
+  Updated:
+  
+  - `segmented-control`: new `size="compact"` (24px options, label/xsmall) for panels and toolbars. The default size now matches Figma: label/small, unselected options in secondary text, and a subtle track with no shadow. Re-add it.
+- 798a645: Six more Flow masters as registry items (each starts at meta 1.0.0).
+  
+  - `card`: white container (radius-lg, stroke ring, shadow-sm). `padding="flush"` for tables; `interactive`, `selected` and `disabled`. Replaces legacy `Card`.
+  - `table`: `Table`, `TableHeader`, `TableBody`, `TableRow` (`interactive`, `selected`, `highlighted`, `total`), `TableHead` (`sort`, `onSort`, `align`), `TableCell` (`type="number"` for DM Mono, right-aligned) and `TableSelectCell`. Replaces `SelectTable` and `DataTable`.
+  - `empty-state`: icon, title, description and action; `size="panel" | "page"`. Replaces `EmptySelectionState`.
+  - `kbd` with `KbdGroup`: one key cap; `context="inverse"` for dark tooltips. Replaces `Kbd` / `KbdGroup`.
+  - `property-row`: label, help, Reset and the provenance line around a Text Field or Select. Replaces `PropertyField`, `PropertyFieldGroup`, `PropertyNumberField`, `PropertyTextField` and `PropertyEditorLabel`.
+  - `onboarding-step-card` (Urbanflow): header with Close, body slot, footer with step count, Back and Continue. Replaces `OverlayCard` + `StepBadge` and the onboarding cards built on them.
+
+### Patch Changes
+
+- 66af532: AI approvals, questions, waiting banner and queue now match the updated Flow ↪ AI masters. No props changed; re-add the items to pick up the new layout.
+  
+  - `ai-approval-card` (1.1.1): a decision record shows the tool name on one line and the outcome under it. "Auto" is a small grey tag. Two actions sit side by side; three or more stack full width. Diff lines use the chart-query mono style, and the file name and counts are plain text. No longer depends on `badge`.
+  - `ai-pending-banner` (1.1.1): "Waiting for you" and the detail sit on two lines.
+  - `ai-question-card` (1.1.1): 8px body padding. Option labels use header/xxsmall when they have a description or are selected, and "· Recommended" sits inline in the same style.
+  - `ai-message-queue` (1.1.1): queued messages sit in grey rows (4px apart, 12px left padding), the header reads as one label ("3 queued · after this run"), and the panel radius is 8px.
+
 ## 1.0.0
 
 ### Major Changes
