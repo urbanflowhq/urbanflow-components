@@ -18,6 +18,7 @@ import { ShellDemo } from "@/app/demos/shell";
 import { OverlaysDemo } from "@/app/demos/overlays";
 import { PrimitivesDemo } from "@/app/demos/primitives";
 import { SmallDemo } from "@/app/demos/small";
+import { ChipsDemo, PanelMetricDemo } from "@/app/demos/shared-masters";
 import { UrbanflowDemo } from "@/app/demos/urbanflow";
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
@@ -224,6 +225,14 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section title="Chips">
+        <ChipsDemo />
+      </Section>
+
+      <Section title="Panel section, metric, run row, slider, segmented control & legend">
+        <PanelMetricDemo />
       </Section>
 
       <Section title="Color indicator, avatar, chips & scroll">
