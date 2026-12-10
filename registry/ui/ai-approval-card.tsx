@@ -4,7 +4,6 @@ import * as React from "react"
 import { CheckIcon, CloseIcon, StopIcon } from "@urbanflow/icons"
 
 import { cn } from "@/lib/utils"
-import { Badge } from "@/registry/ui/badge"
 import { Button } from "@/registry/ui/button"
 
 type AIApprovalStatus = "requesting" | "decided" | "denied" | "stopped"
@@ -70,7 +69,7 @@ function AIApprovalCard({
         data-slot="ai-approval-card"
         data-status={status}
         className={cn(
-          "flex w-full items-start gap-1.5 rounded-lg bg-background-default px-3 py-2 text-paragraph-xsmall text-texticons-secondary inset-ring inset-ring-stroke-subtle outline-none",
+          "flex w-full items-start gap-2 rounded-lg bg-background-default px-3 py-2 text-paragraph-xsmall text-texticons-secondary inset-ring inset-ring-stroke-subtle outline-none",
           "[&_svg]:mt-px [&_svg]:size-3.5 [&_svg]:shrink-0",
           className
         )}
@@ -79,13 +78,17 @@ function AIApprovalCard({
         <span aria-hidden className="contents">
           {icon}
         </span>
-        <p className="min-w-0 flex-1">
+        <p className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-label-xsmall text-texticons-emphasis">{title}</span>
-          <span> · </span>
-          {outcome ?? fallback}
+          <span>{outcome ?? fallback}</span>
         </p>
         {auto && status === "decided" && (
-          <Badge title="Allowed by the approval mode, without asking">Auto</Badge>
+          <span
+            title="Allowed by the approval mode, without asking"
+            className="shrink-0 rounded-sm bg-background-light px-1 py-0.5 text-label-xsmall text-texticons-primary"
+          >
+            Auto
+          </span>
         )}
       </div>
     )
@@ -104,20 +107,24 @@ function AIApprovalCard({
       )}
       {...props}
     >
-      <div className="flex flex-col gap-0.5 px-3 pt-2.5 pb-2">
+      <div className="flex flex-col gap-0.5 px-3 py-2">
         <p id={titleId} className="text-label-small text-texticons-emphasis">
           {title}
         </p>
         {detail != null && <div className="text-paragraph-xsmall whitespace-pre-line text-texticons-secondary">{detail}</div>}
       </div>
       {children != null && (
-        <div data-slot="ai-approval-body" className="max-h-80 overflow-auto px-3 pb-2.5">
+        <div data-slot="ai-approval-body" className="max-h-80 overflow-auto px-3 py-2">
           {children}
         </div>
       )}
       <div
         data-slot="ai-approval-actions"
-        className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2 border-t border-stroke-subtle bg-background-light px-3 py-2"
+        data-stacked={actions.length > 2 || undefined}
+        className={cn(
+          "flex gap-2 border-t border-stroke-subtle bg-background-light px-3 py-2",
+          actions.length > 2 ? "flex-col" : "flex-row [&>*]:flex-1"
+        )}
       >
         {actions.map((action) => (
           <Button
@@ -167,13 +174,13 @@ function AIApprovalDiff({
   const firstHunk = lines.findIndex((line) => line.startsWith("@@"))
   return (
     <div data-slot="ai-approval-diff" className={cn("flex flex-col gap-1 not-last:mb-3", className)} {...props}>
-      <div className="flex min-w-0 items-baseline gap-2 text-paragraph-xsmall">
-        <span className="min-w-0 truncate font-mono text-texticons-primary">{path}</span>
+      <div className="flex min-w-0 items-baseline gap-2 text-paragraph-xsmall text-texticons-primary">
+        <span className="min-w-0 truncate">{path}</span>
         {created && <span className="shrink-0 text-texticons-tertiary">new file</span>}
-        {added != null && <span className="shrink-0 font-mono text-texticons-success-primary">+{added}</span>}
-        {removed != null && <span className="shrink-0 font-mono text-texticons-critical-primary">−{removed}</span>}
+        {added != null && <span className="shrink-0">+{added}</span>}
+        {removed != null && <span className="shrink-0">−{removed}</span>}
       </div>
-      <pre className="overflow-x-auto rounded-sm bg-background-light py-1 font-mono text-paragraph-xsmall">
+      <pre className="overflow-x-auto rounded-sm bg-background-light py-1 font-mono text-chart-query">
         <code className="flex min-w-max flex-col">
           {lines.map((line, i) => (
             <span key={i} className={cn("px-2", diffLine(line, firstHunk < 0 || i > firstHunk))}>
