@@ -1874,6 +1874,128 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "urbanflow Card: a white container that groups related content on a page or in an editor (radius-lg, stroke-default ring, shadow-sm, 16px padding, 12px gaps). padding default or flush (tables and schedules edge to edge). interactive adds hover and focus for a clickable card; selected uses stroke-selected; disabled at 50%. Inside an analysis panel use Panel Section; for a pick-one card use Output Select.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "urbanflow Empty State: what a panel or page shows when there is nothing yet. icon (says what is missing), title, description and optional action. size panel (label/small, secondary micro button) or page (header/small, primary button).",
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "urbanflow Kbd: one keyboard key for help text, menus and tooltips (18px, label/xsmall, background-light with a stroke-default ring). context inverse for dark tooltips. KbdGroup sets keys 2px apart for shortcuts such as ⌘ K; use ⌘ ⇧ ⌥ ⌃ for modifiers.",
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "urbanflow Table: Table, TableHeader, TableBody, TableRow, TableHead, TableCell and TableSelectCell. Headers label/xsmall on background-light with optional sort (onSort) and right alignment for numbers. Cells: type text (paragraph/small, truncates) or number (DM Mono metric/xsmall, right-aligned, units in the header). Rows: interactive (hover), selected (info-xxxlight), highlighted (background-medium, when a chart points at the row) and total (semibold, stroke-strong above). TableSelectCell is the radio column of a pick-one table.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "property-row",
+      "type": "registry:ui",
+      "title": "Property Row",
+      "description": "urbanflow Property Row: one editable property in the Properties panel. Label, optional help, Reset (onReset, when edited), the field (children: Text Field or Select without its own label) and the provenance line saying where the value came from: from Archetype default, edited (with the default), measured, or what a mixed selection holds. Stack rows 16px apart.",
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/property-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "onboarding-step-card",
+      "type": "registry:ui",
+      "title": "Onboarding Step Card",
+      "categories": [
+        "urbanflow"
+      ],
+      "description": "↪ Urbanflow Onboarding Step Card: one onboarding step floating over the canvas. Header with the step's question and Close; body with a short line and the step's content (children); footer with the step count (\"2 of 7\"), Back and Continue. Leave out onBack on the first step.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/button.json",
+        "https://components.urbanflow.co/r/icon-button.json",
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/onboarding-step-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
     }
   ]
 }

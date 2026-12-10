@@ -19,6 +19,7 @@ import { OverlaysDemo } from "@/app/demos/overlays";
 import { PrimitivesDemo } from "@/app/demos/primitives";
 import { SmallDemo } from "@/app/demos/small";
 import { ChipsDemo, PanelMetricDemo } from "@/app/demos/shared-masters";
+import { UrbanflowMastersDemo } from "@/app/demos/urbanflow-masters";
 import { UrbanflowDemo } from "@/app/demos/urbanflow";
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
@@ -233,6 +234,10 @@ export default function Home() {
 
       <Section title="Panel section, metric, run row, slider, segmented control & legend">
         <PanelMetricDemo />
+      </Section>
+
+      <Section title="Card, table, empty state, property row, onboarding & kbd">
+        <UrbanflowMastersDemo />
       </Section>
 
       <Section title="Color indicator, avatar, chips & scroll">
