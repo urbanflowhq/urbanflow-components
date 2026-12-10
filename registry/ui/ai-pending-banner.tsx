@@ -38,7 +38,8 @@ function AIPendingBanner({
         <div
           data-slot="ai-pending-banner"
           className={cn(
-            "sticky bottom-0 z-10 flex w-full items-center gap-2 rounded-lg bg-background-default py-1.5 pr-1.5 pl-3 shadow-sm inset-ring inset-ring-stroke-default",
+            "sticky bottom-0 z-10 flex w-full items-center rounded-lg bg-background-default py-1.5 pr-1.5 pl-3 shadow-sm inset-ring inset-ring-stroke-default",
+            count > 1 ? "gap-3" : "gap-4",
             className
           )}
           {...props}
@@ -47,9 +48,9 @@ function AIPendingBanner({
             <span className="absolute inset-0 animate-ping rounded-full bg-magic-primary opacity-60 motion-reduce:hidden" />
             <span className="relative size-2 rounded-full bg-magic-primary" />
           </span>
-          <p className="flex min-w-0 flex-1 items-baseline gap-1.5 text-paragraph-xsmall text-texticons-secondary">
-            <strong className="shrink-0 text-label-xsmall text-texticons-emphasis">{title}</strong>
-            {children != null && <span className="min-w-0 truncate">{children}</span>}
+          <p className="flex min-w-0 flex-1 flex-col text-paragraph-xsmall text-texticons-secondary">
+            <strong className="truncate text-label-xsmall text-texticons-emphasis">{title}</strong>
+            {children != null && <span className="truncate">{children}</span>}
           </p>
           {count > 1 && (
             <Badge shape="number">

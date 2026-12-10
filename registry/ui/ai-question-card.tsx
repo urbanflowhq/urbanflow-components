@@ -128,16 +128,17 @@ function AIQuestionChoice({
         }}
         className="sr-only"
       />
-      <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-texticons-primary" />
+      <Icon aria-hidden className="size-4 shrink-0 text-texticons-primary" />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span id={`${id}-label`} className="text-paragraph-small text-texticons-primary">
-          {option.label}
-          {recommended && (
-            <>
-              {" "}
-              <span className="ml-0.5 text-paragraph-xsmall text-texticons-secondary">Recommended</span>
-            </>
+        <span
+          id={`${id}-label`}
+          className={cn(
+            "text-texticons-primary",
+            option.description != null || checked ? "text-header-xxsmall" : "text-paragraph-xsmall"
           )}
+        >
+          {option.label}
+          {recommended && " · Recommended"}
         </span>
         {option.description != null && (
           <span id={`${id}-description`} className="text-paragraph-xsmall text-texticons-secondary">
@@ -284,25 +285,25 @@ function AIQuestionCard({
       )}
       {...props}
     >
-      {title != null && <div className="px-3 pt-2.5 text-paragraph-small text-texticons-primary">{title}</div>}
+      {title != null && <div className="px-3 pt-2 text-paragraph-small text-texticons-primary">{title}</div>}
       {image && (
         <img
           src={image.src}
           alt={image.alt}
-          className="mt-2.5 max-h-72 w-full border-y border-stroke-subtle bg-background-light object-contain"
+          className="mt-2 max-h-72 w-full border-y border-stroke-subtle bg-background-light object-contain"
         />
       )}
       {status === "timed-out" && (
         <p
           data-slot="ai-question-note"
-          className="mx-3 mt-2.5 flex items-start gap-1.5 rounded-md bg-background-light px-2 py-1.5 text-paragraph-xsmall text-texticons-secondary"
+          className="mx-3 mt-2 flex items-start gap-1.5 rounded-md bg-background-light px-2 py-1.5 text-paragraph-xsmall text-texticons-secondary"
         >
           <TimeIcon aria-hidden className="mt-px size-3.5 shrink-0 text-texticons-placeholder" />
           {note}
         </p>
       )}
       {status === "answered" ? (
-        <dl data-slot="ai-question-summary" className="flex flex-col gap-2 px-3 py-2.5">
+        <dl data-slot="ai-question-summary" className="flex flex-col gap-2 px-3 py-2">
           {questions.map((q) => (
             <div key={q.id} className="flex flex-col gap-0.5">
               <dt className="text-paragraph-xsmall text-texticons-secondary">{q.prompt}</dt>
@@ -333,7 +334,7 @@ function AIQuestionCard({
             }
           }}
         >
-          <div className="flex flex-col gap-4 px-3 py-2.5">
+          <div className="flex flex-col gap-4 px-3 py-2">
             {questions.map((q) => (
               <AIQuestionField
                 key={q.id}

@@ -115,13 +115,13 @@ function AIMessageQueue({
       ref={setRef}
       data-slot="ai-message-queue"
       defaultOpen={defaultOpen}
-      className={cn("w-full rounded-lg bg-background-default px-2 py-1.5 inset-ring inset-ring-stroke-subtle", className)}
+      className={cn("w-full rounded-md bg-background-default px-2 py-1.5 inset-ring inset-ring-stroke-subtle", className)}
       {...props}
     >
       <CollapsibleTrigger className="group/trigger flex w-full items-center gap-1.5 px-1 py-0.5 text-left text-paragraph-xsmall text-texticons-secondary">
-        <span className="min-w-0 flex-1">
-          <span className="text-label-xsmall text-texticons-emphasis">{items.length} queued</span>
-          {note != null && <span> · {note}</span>}
+        <span className="min-w-0 flex-1 truncate text-label-xsmall text-texticons-emphasis">
+          {items.length} queued
+          {note != null && <> · {note}</>}
         </span>
         <ChevronDownIcon
           aria-hidden
@@ -129,7 +129,7 @@ function AIMessageQueue({
         />
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <ol aria-label="Queued messages" className="flex flex-col pt-1">
+        <ol aria-label="Queued messages" className="flex flex-col gap-1 pt-1">
           {items.map((item, index) => {
             const editable = onEdit != null && item.editable !== false
             return (
@@ -137,7 +137,7 @@ function AIMessageQueue({
                 key={item.id}
                 data-id={item.id}
                 data-slot="ai-message-queue-item"
-                className="group/item flex min-h-8 items-center gap-2 rounded-md px-1 py-0.5 hover:bg-background-light"
+                className="group/item flex min-h-7 items-center gap-2 rounded-md bg-background-light py-0.5 pr-1 pl-3"
               >
                 <span aria-hidden className="size-2 shrink-0 rounded-full inset-ring-[1.5px] inset-ring-stroke-strong" />
                 {editing === item.id ? (
