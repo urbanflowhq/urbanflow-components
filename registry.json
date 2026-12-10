@@ -2094,6 +2094,94 @@
       "meta": {
         "version": "1.0.0"
       }
+    },
+    {
+      "name": "graph",
+      "type": "registry:ui",
+      "title": "Graph",
+      "description": "urbanflow Graph: the parts of an HVAC diagram or workflow graph, to use as custom nodes and edges (for example with @xyflow/react). GraphNode: kind node / input (dashed) / compact (junction, mixer) / unresolved (dashed, with a note); icon, title (mono for step names), GraphStatus, details, ports; selected uses background-info with an info ring, hover the info ring. GraphStatus: cached, stale (will re-run), running, updated, failed, blocked. GraphConnector and graphEdgeStyle(flow, state): supply (info, arrow), return (dashed, arrow), relationship (dotted), data (neutral-30); selected 3px, dimmed 16%. Flow direction is illustrative, never a simulated flow rate.",
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/graph.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "playback-bar",
+      "type": "registry:ui",
+      "title": "Playback Bar",
+      "description": "urbanflow Playback Bar: plays the sun through a day or a year in the Solar panel. Time readout in DM Mono with the sun's position, Day and Time slider fields, Play / Pause, Play through (Day / Year) and Speed (1× / 2× / 4×) as compact segmented controls, and a help line. The app owns the clock and passes day, minute and playing.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/icon-button.json",
+        "https://components.urbanflow.co/r/segmented-control.json",
+        "https://components.urbanflow.co/r/slider.json",
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/playback-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "report",
+      "type": "registry:ui",
+      "title": "Report",
+      "description": "urbanflow Report: ReportRow (one report in a project's Reports list, the same in Urbanflow and Flux: file type, name, template, author, last updated, Download and Delete; the row opens the report; hover and selected), ReportFileTypeTile (PDF in critical tones, DOCX in info tones) and ReportContentsItem (a heading in the Contents panel: level 1 or 2, current for the section in view). Dates: 10 Nov 26, 21:01.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/avatar.json",
+        "https://components.urbanflow.co/r/icon-button.json",
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/report.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "brief-blocks",
+      "type": "registry:ui",
+      "title": "Brief Blocks",
+      "description": "urbanflow Brief blocks: EstimateBlock states the numbers a study rests on (status screening or simulated as a Badge, the basis, up to three Metric children, the uncertainty; every figure says its basis). DecisionBlock is a choice the study has to make: the question, the default and alternatives, and an optional comment button.",
+      "dependencies": [
+        "@urbanflow/icons"
+      ],
+      "registryDependencies": [
+        "https://components.urbanflow.co/r/badge.json",
+        "https://components.urbanflow.co/r/icon-button.json",
+        "https://components.urbanflow.co/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/brief-blocks.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0"
+      }
     }
   ]
 }
