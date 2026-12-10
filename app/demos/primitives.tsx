@@ -16,7 +16,7 @@ import {
   CommandShortcut,
 } from "@/registry/ui/command"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/ui/hover-card"
-import { Progress } from "@/registry/ui/progress"
+import { Progress, ProgressField } from "@/registry/ui/progress"
 import { Separator } from "@/registry/ui/separator"
 import { Spinner } from "@/registry/ui/spinner"
 
@@ -36,6 +36,11 @@ export function PrimitivesDemo() {
         <Progress value={0} aria-label="Empty" />
         <Progress value={42} aria-label="Partly done" />
         <Progress value={100} aria-label="Done" />
+        <Progress value={72} tone="success" aria-label="Success" />
+        <Progress value={72} tone="caution" baseline={60} baselineLabel="Baseline EUI" aria-label="Caution, over baseline" />
+        <Progress value={88} tone="critical" baseline={60} baselineLabel="Baseline EUI" aria-label="Critical, over baseline" />
+        <ProgressField label="Context used" valueLabel="62k / 200k" value={31} />
+        <ProgressField label="Site EUI vs baseline" valueLabel="142 / 120" value={88} tone="critical" baseline={74} baselineLabel="Baseline 120" />
       </div>
       <div className="flex flex-col gap-3">
         <span className="text-label-xsmall text-texticons-secondary">Separator</span>
