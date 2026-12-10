@@ -94,7 +94,7 @@ function GraphNode({
       {!compact && (details != null || note != null || children != null) && (
         <div className="flex flex-col gap-1 border-t border-stroke-default px-3 pt-2 pb-3 text-paragraph-xsmall whitespace-pre-line text-texticons-secondary">
           {details}
-          {note != null && <span className="text-caution-heavy">{note}</span>}
+          {note != null && <span>{note}</span>}
           {children}
         </div>
       )}

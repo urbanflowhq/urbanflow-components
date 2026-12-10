@@ -35,7 +35,7 @@ export function GraphReportDemo() {
         </div>
         <div className="flex flex-wrap items-start gap-4">
           <GraphNode title="Air handling unit" icon={<BoxIcon />} details={"Supply fan\nCooling coil\nHeating coil"} />
-          <GraphNode kind="unresolved" title="Chiller 2" icon={<BoxIcon />} note="Named in the model but couldn’t be read." />
+          <GraphNode kind="unresolved" title="Chiller 2" icon={<BoxIcon />} note="Unresolved equipment" />
           <div className="flex flex-col gap-2">
             <GraphConnector flow="supply" />
             <GraphConnector flow="return" />
