@@ -92,7 +92,12 @@ function GraphNode({
         {status && <GraphStatus status={status} />}
       </div>
       {!compact && (details != null || note != null || children != null) && (
-        <div className="flex flex-col gap-1 border-t border-stroke-default px-3 pt-2 pb-3 text-paragraph-xsmall whitespace-pre-line text-texticons-secondary">
+        <div
+          className={cn(
+            "flex flex-col gap-1 px-3 pb-3 text-paragraph-xsmall whitespace-pre-line text-texticons-secondary",
+            kind === "unresolved" ? "pt-0" : "border-t border-stroke-default pt-2"
+          )}
+        >
           {details}
           {note != null && <span>{note}</span>}
           {children}
@@ -100,8 +105,8 @@ function GraphNode({
       )}
       {ports && (
         <>
-          <GraphPort side="left" />
-          <GraphPort side="right" />
+          <GraphPort side="left" className={compact ? undefined : "top-4 translate-y-0"} />
+          <GraphPort side="right" className={compact ? undefined : "top-4 translate-y-0"} />
         </>
       )}
     </div>
