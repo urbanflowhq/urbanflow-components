@@ -1164,7 +1164,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "urbanflow Progress: 4px bar, background-medium track and texticons-primary fill (Radix Progress, value 0–100).",
+      "description": "urbanflow Progress: 4px bar on a background-medium track (Radix Progress, value 0–100). tone neutral (progress and usage) / success / caution / critical (when the amount itself is good or bad); baseline marks a reference point such as the baseline EUI. ProgressField adds the label and the value (DM Mono) above. For an unknown duration use Spinner.",
       "dependencies": [
         "radix-ui"
       ],
@@ -1178,7 +1178,7 @@
         }
       ],
       "meta": {
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     },
     {
