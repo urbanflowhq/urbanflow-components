@@ -89,7 +89,7 @@ function Select({
           aria-invalid={state === "error" || undefined}
           className={cn(
             fieldBox,
-            "h-9 w-full cursor-pointer text-left outline-none focus-visible:bg-background-light focus-visible:inset-ring-stroke-info focus-visible:shadow-focus disabled:cursor-not-allowed disabled:bg-background-light disabled:inset-ring-0"
+            "h-9 w-full cursor-pointer text-left outline-none focus-visible:bg-background-light focus-visible:shadow-focus disabled:cursor-not-allowed disabled:bg-background-light disabled:inset-ring-0"
           )}
         >
           {leading && <span className="inline-flex text-texticons-secondary [&_svg]:size-4">{leading}</span>}

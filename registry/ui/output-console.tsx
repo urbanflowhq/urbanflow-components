@@ -47,14 +47,14 @@ function OutputConsole({
     <div
       data-slot="output-console"
       data-state={state}
-      className={cn("flex w-full flex-col overflow-hidden rounded-lg bg-background-inverse", className)}
+      className={cn("flex w-full flex-col overflow-hidden rounded-lg bg-background-light", className)}
       {...props}
     >
-      <div className="flex items-center gap-2 border-b border-background-inverse-secondary px-3 py-2">
-        <span aria-hidden className="flex text-texticons-inverse-primary [&_svg]:size-4">
+      <div className="flex items-center gap-2 border-b border-stroke-strong px-3 py-2">
+        <span aria-hidden className="flex text-texticons-primary [&_svg]:size-4">
           {engineIcon ?? <TerminalIcon />}
         </span>
-        <span className="min-w-0 flex-1 truncate text-label-small text-texticons-inverse-primary">{engine}</span>
+        <span className="min-w-0 flex-1 truncate text-label-small text-texticons-primary">{engine}</span>
         <Badge type={s.type} role="status">
           {s.label}
         </Badge>
@@ -65,7 +65,7 @@ function OutputConsole({
             onClick={() => {
               void navigator.clipboard?.writeText(output).then(() => setCopied(true))
             }}
-            className="flex cursor-pointer rounded-xs text-texticons-inverse-secondary outline-none hover:text-texticons-inverse-primary focus-visible:shadow-focus [&_svg]:size-4"
+            className="flex cursor-pointer rounded-xs text-texticons-primary outline-none hover:text-texticons-emphasis focus-visible:shadow-focus [&_svg]:size-4"
           >
             {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
           </button>
@@ -74,7 +74,7 @@ function OutputConsole({
       <pre
         ref={body}
         data-slot="output-console-body"
-        className="min-h-14 flex-1 overflow-auto p-3 font-mono text-chart-query break-words whitespace-pre-wrap text-texticons-inverse-secondary"
+        className="min-h-14 flex-1 overflow-auto p-3 font-mono text-chart-query break-words whitespace-pre-wrap text-texticons-primary"
       >
         {state === "waiting" && !output ? waitingText : output}
       </pre>

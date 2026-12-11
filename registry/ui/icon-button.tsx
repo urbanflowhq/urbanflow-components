@@ -12,6 +12,7 @@ function IconButton({
   size = "medium",
   selected,
   variant = "secondary",
+  tone = "default",
   className,
   ...props
 }: Omit<ButtonProps, "size" | "aria-label"> & {
@@ -27,7 +28,11 @@ function IconButton({
       aria-label={label}
       title={label}
       aria-pressed={selected}
-      className={cn(variant === "tertiary" && "text-texticons-secondary aria-pressed:text-texticons-emphasis", className)}
+      tone={tone}
+      className={cn(
+        variant !== "primary" && tone === "default" && "text-texticons-primary aria-pressed:text-texticons-emphasis",
+        className
+      )}
       {...props}
     />
   )
