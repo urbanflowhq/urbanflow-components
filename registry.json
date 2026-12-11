@@ -2077,7 +2077,7 @@
       "categories": [
         "ai"
       ],
-      "description": "urbanflow Output Console: one dark console for everything that prints, a Python script in chat or an EnergyPlus / workflow run in Runs. Header with engine icon and name, status Badge (waiting / running / done / failed) and Copy; output in DM Mono that follows the end while running. Set a max height with className (max-h-64 in chat). Stop lives on the composer, not here.",
+      "description": "urbanflow Output Console: one console (light grey, Background/Light) for everything that prints, a Python script in chat or an EnergyPlus / workflow run in Runs. Header with engine icon and name, status Badge (waiting / running / done / failed) and Copy; output in DM Mono that follows the end while running. Set a max height with className (max-h-64 in chat). Stop lives on the composer, not here.",
       "dependencies": [
         "@urbanflow/icons"
       ],
@@ -2092,7 +2092,7 @@
         }
       ],
       "meta": {
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     },
     {

@@ -35,7 +35,7 @@ function FileRow({
       aria-selected={selected}
       className={cn(
         "group/file grid min-h-[62px] cursor-pointer grid-cols-[minmax(180px,330px)_130px_72px_minmax(120px,190px)_minmax(238px,1fr)] items-center gap-4 rounded-md bg-background-default px-4 py-3 text-paragraph-xsmall text-texticons-primary outline-none hover:bg-background-light focus-visible:shadow-focus",
-        selected && "inset-ring inset-ring-stroke-info",
+        selected && "inset-ring inset-ring-stroke-selected",
         className
       )}
       {...props}

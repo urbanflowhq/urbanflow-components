@@ -40,7 +40,7 @@ function InlineError({
 }
 
 const fieldBox =
-  "flex h-8 items-center gap-1 rounded-md bg-background-default py-1.5 pr-2 pl-3 inset-ring inset-ring-stroke-default transition-colors duration-120 hover:bg-background-light focus-within:bg-background-light focus-within:inset-ring-stroke-info focus-within:shadow-focus has-disabled:bg-background-light has-disabled:inset-ring-0 has-[input:read-only,textarea:read-only]:bg-background-light has-[input:read-only,textarea:read-only]:inset-ring-0 data-[tone=error]:bg-background-critical data-[tone=error]:inset-ring-stroke-critical data-[tone=alert]:bg-background-caution data-[tone=alert]:inset-ring-caution-primary"
+  "flex h-8 items-center gap-1 rounded-md bg-background-default py-1.5 pr-2 pl-3 inset-ring inset-ring-stroke-default transition-colors duration-120 hover:bg-background-light focus-within:bg-background-light focus-within:shadow-focus has-disabled:bg-background-light has-disabled:inset-ring-0 has-[input:read-only,textarea:read-only]:bg-background-light has-[input:read-only,textarea:read-only]:inset-ring-0 data-[tone=error]:bg-background-critical data-[tone=error]:inset-ring-stroke-critical data-[tone=alert]:bg-background-caution data-[tone=alert]:inset-ring-caution-primary"
 
 const fieldInput =
   "w-full min-w-0 flex-1 bg-transparent text-paragraph-small text-texticons-primary outline-none placeholder:text-texticons-placeholder disabled:text-texticons-disabled in-data-[tone=error]:text-texticons-critical-primary in-data-[tone=alert]:text-texticons-caution-secondary"
