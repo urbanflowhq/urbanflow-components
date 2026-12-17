@@ -24,7 +24,7 @@ normally uses develop. Figma-only requests stay in Figma.
 
 ## Install the skill with skills.sh
 
-Install version 0.2.0 for Claude Code:
+Install version 0.3.0 for Claude Code:
 
 ```sh
 npx skills add urbanflowhq/urbanflow-components --skill urbanflow-design -a claude-code -g

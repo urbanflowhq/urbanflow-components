@@ -64,7 +64,7 @@ Apply on every Urbanflow build in Figma or HTML. Break a rule only when Pei Ning
 ## 8. Icons
 
 - Use Flow icons first at 14, 16 or 20 and `TextIcons/Placeholder` by default.
-- For a missing icon, use Tabler outline or Phosphor regular/semibold. Use stroke 1.5px at 20, 1.2 at 16 and 1.05 at 14, with round caps/joins. Add `Size=20/16/14` variants to the Flow Icons page, bind them to `TextIcons/Placeholder`, record the source, then use the Flow instance.
+- For a missing icon, use the Flow `placeholder` icon and send Pei Ning a suitable Phosphor icon to approve. Add it to the Flow Icons page only after she approves, matching the stroke weight of the neighbouring Flow icons.
 - Match optical size and weight across adjacent icons. Fix the source icon in Flow instead of nudging it locally.
 
 ## 9. File hygiene
@@ -77,6 +77,7 @@ Apply on every Urbanflow build in Figma or HTML. Break a rule only when Pei Ning
 - In component/specimen areas, place state variants horizontally to the right of the primary state so readers can compare them visually.
 - Use genuine connector nodes cloned from the established Platform style for flows: 3px Flow yellow, open arrowhead and orthogonal routing. Attach each connector to the exact entry control or action target, branch non-linear choices, and keep connectors behind screens and clear of note text.
 - Use real copy; use `[__]` for unknown numbers.
+- Don't turn on Clip content for frames with a shadow (cards, menus, popovers, floating panels): clipping cuts off the shadow and anything meant to overflow. Clip only a frame with a scroll indicator, where the content scrolls inside it.
 
 ## 10. Self-check
 

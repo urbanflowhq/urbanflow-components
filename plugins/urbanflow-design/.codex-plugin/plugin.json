@@ -1,6 +1,6 @@
 {
   "name": "urbanflow-design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design, explore, QA and hand off Flux and urbanflow frontend changes with the Flow Design System.",
   "author": {
     "name": "urbanflow"

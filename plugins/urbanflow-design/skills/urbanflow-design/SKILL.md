@@ -55,13 +55,21 @@ One entry point for Figma design, local frontend exploration, design QA and engi
 - For AI work, read `references/build/ai-patterns.md` before designing or critiquing chat, floating panels, sidebar AI, context selection, sources/citations or generation states. Keep proposed components local until library changes are requested.
 - For AI flow layout and full handoff presentation, also read `references/handoff/canonical-ai-example.md`. The finalized AI section on the **right** of the Platform AI page is the canonical example; ignore the legacy AI work on the left. When its live structure conflicts with older bundled guidance, the finalized right-side example wins.
 
+## Design system first
+
+Before building anything, search the Flow DS for an existing component or pattern and use it as a linked instance. Use tokens for everything except a frame's own width, height and position. In the reply, flag anything you made or used that isn't in the DS. See `references/build.md` Step 3b.
+
+## Maintaining this skill
+
+This skill is shared with everyone on the team, whichever agent they use, from `urbanflowhq/urbanflow-components` at `plugins/urbanflow-design` (installed with skills.sh). Whenever Pei Ning approves a change to the urbanflow design skill or plugin, also make it here in the same session: edit the files, bump the version in `plugin.json`, `.codex-plugin/plugin.json` and the README install line, update the hashes in `source-snapshot.json`, run `python3 scripts/validate-design-plugin.py`, add an empty changeset, and open a PR for her to review.
+
 ## Shared checks
 
 - Track every requested deliverable in a numbered checklist. Mark an item complete only after structural and visual verification of the relevant result. In the handoff, explicitly list incomplete, blocked or awaiting-decision items and link completed work where possible. Never imply that an attempted edit or partial batch completes the full request.
 
 - Prefer verified Flow definitions when the snapshot conflicts. Use Figtree for UI and DM Mono for numeric metrics; one primary action per view; detached AppShell structures for screen-specific panels/tools.
 - Snapshot spacing: 0/2/4/6/8/12/16/24/32; radii: 0/2/4/8/12/full; buttons: 24/28/32. Do not apply the legacy QA values 20px spacing, 16px radius or 40px buttons unless live definitions justify them.
-- Use Flow icons in `assets/flow-icons/`; mark any necessary Tabler additions. Use provided logos in `assets/logos/` without redrawing. Use `assets/flow-tokens.css` for requested HTML prototypes.
+- Use Flow icons in `assets/flow-icons/` and the live Flow DS. When none fits, use the Flow `placeholder` icon and send Pei Ning a suitable Phosphor icon to approve before adding it. Use provided logos in `assets/logos/` without redrawing. Use `assets/flow-tokens.css` for requested HTML prototypes.
 - Check relevant empty/loading/error/success/disabled/stale states, permissions, validation, overflow, entry/exit paths and result units. Describe unknown business rules as open questions with an owner.
 - In accessibility reviews, distinguish measured contrast from snapshot claims. A tooltip/label does not fix insufficient contrast of an essential icon. Disabled/inactive controls have contrast exceptions; placeholders and active essential controls do not. Assess meaning and usage, not colour ratios alone.
 - Prioritize findings by user impact, link to the exact screen/node, give evidence and a concrete fix. Distinguish an observed defect, a hypothesis, a missing state and design-system drift. Do not turn unobserved behaviour into a finding or give a ship verdict beyond inspected scope.
