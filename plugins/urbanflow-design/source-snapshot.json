@@ -1,7 +1,7 @@
 {
   "exportedAt": "2026-12-17",
   "sourceName": "urbanflow-design",
-  "note": "Approved design skill and designer workflow maintained in this repository. Version 0.3.0 adds the design-system-first rule, placeholder icons with Phosphor suggestions, no clipping on shadowed frames, and how to keep this shared copy updated; bundled design references retain their original snapshot dates.",
+  "note": "Approved design skill and designer workflow maintained in this repository. Version 0.3.0 adds the design-system-first rule, placeholder icons with Phosphor suggestions, no clipping on shadowed frames, no overlapping items on the canvas, the Icon Button icon size, and how to keep this shared copy updated; bundled design references retain their original snapshot dates.",
   "files": {
     "SKILL.md": "17980e8dc25619c020831d659f1536e98ba7632cdb59bc83301fc43eaed12dc0",
     "agents/openai.yaml": "5118cf382542555c2a1f1332e2225a75d4e0f59919eea427d164f653eda7d9d3",
@@ -84,7 +84,7 @@
     "references/audit/web-standards.md": "c4d51de6b4e4d90af13e983c2727ae7c3e463cd19e9a95dbec993e88d1829bef",
     "references/audit.md": "038f03802594f005356773020f6492756cb92591ab3f7a1be37a29c131de7b38",
     "references/build/ai-patterns.md": "32c651862ac2cd06d890b25f87944112f326a841ebe2db7a57ed8d1f55a5eaf1",
-    "references/build/figma-build.md": "ddea49b688c6616ce85c163a6e3e2852251688c191fb8c81bdb4bdcfd30bf3b4",
+    "references/build/figma-build.md": "852e42240517b050deeb28048a98cbdc810fccdfa1702c4fb2ccff2b13c56f25",
     "references/build/html-prototype.md": "f6974e13cec4fcaeee755aa3baaea8984bbbb367fb6589e4de882d5efb00d129",
     "references/build/live-sources.md": "d14f24f4879b59e10a4038289a95ebe327cb6b0b4a6f529d06cece4558afcf8c",
     "references/build/modes/flow.md": "f55df3fab39451363cf0f86184e0b2eb8579232c007f0cfcb39a8a1892223037",
@@ -92,7 +92,7 @@
     "references/build/modes/mockup.md": "1881a7e61963c2e148d0a5a4ca281d3014cc994317fa0017888a9dae7bc42676",
     "references/build/modes/prototype.md": "36058f85198f82b2fdccf2ae56c97fcd86ac30c86b756506094bbb2805230576",
     "references/build/modes/wireframe.md": "b27fd2e819e04d30f786949ce0b7caeb9741745bdb8db46ac857966719d0dbdb",
-    "references/build/visual-style.md": "51c47a955d78835e42e095901bf1942ccbd56fe5d8728d9915977a09fb1463e1",
+    "references/build/visual-style.md": "061eee98883364de35d567f20ddbf8e0d48b6ef5cc44ebe922776aef55001bfe",
     "references/build.md": "df1759e3f10d5ac50520218c94a2d7333844499f123ea27e9bac3362d3b29571",
     "references/frontend-workflow.md": "8ffcb6b4d284d10eff469c794e9d18a942e33255173c54107d0447b2f7c83894",
     "references/handoff/canonical-ai-example.md": "decdb11120a3e2f04df4b02c12fae6d7a0af9c92a8b12d8188a15b7a4542ae60",

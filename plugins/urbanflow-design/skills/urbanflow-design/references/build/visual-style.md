@@ -77,6 +77,7 @@ Apply on every Urbanflow build in Figma or HTML. Break a rule only when Pei Ning
 - In component/specimen areas, place state variants horizontally to the right of the primary state so readers can compare them visually.
 - Use genuine connector nodes cloned from the established Platform style for flows: 3px Flow yellow, open arrowhead and orthogonal routing. Attach each connector to the exact entry control or action target, branch non-linear choices, and keep connectors behind screens and clear of note text.
 - Use real copy; use `[__]` for unknown numbers.
+- Never place anything on the canvas where it overlaps something else. Put new frames, components and sections in clear space, grow a section to fit what's inside it, and move later sections down instead of stacking on them. Check for overlaps before you finish.
 - Don't turn on Clip content for frames with a shadow (cards, menus, popovers, floating panels): clipping cuts off the shadow and anything meant to overflow. Clip only a frame with a scroll indicator, where the content scrolls inside it.
 
 ## 10. Self-check
@@ -87,5 +88,5 @@ Apply on every Urbanflow build in Figma or HTML. Break a rule only when Pei Ning
 - Every fill, stroke, radius, text and shadow uses a Flow variable or style.
 - Panel, card and content layers are visibly distinct.
 - Adjacent icons match in size and weight.
-- No clipping, overlaps or content touching an edge without padding.
+- No clipping, overlaps or content touching an edge without padding, and nothing on the canvas overlaps anything else (frames, components, notes or sections).
 - Screenshot each frame and compare it against these rules.
