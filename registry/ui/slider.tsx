@@ -6,6 +6,8 @@ import { Slider as SliderPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 function Slider({
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
   className,
   value,
   defaultValue,
@@ -21,6 +23,11 @@ function Slider({
 }) {
   const [inner, setInner] = React.useState<number[]>(value ?? defaultValue ?? [min])
   const values = value ?? inner
+  const thumbLabelId = React.useId()
+  const thumbLabels = values.length === 2
+    ? ["Minimum", "Maximum"]
+    : values.map((_, index) => `Value ${index + 1} of ${values.length}`)
+  const labelledRange = labelledBy && values.length > 1
   const [dragging, setDragging] = React.useState(false)
   React.useEffect(() => {
     if (!dragging) return
@@ -59,8 +66,11 @@ function Slider({
         <SliderPrimitive.Thumb
           key={i}
           data-slot="slider-thumb"
+          {...(label ? { "aria-label": values.length > 1 ? `${label} ${thumbLabels[i]}` : label } : {})}
+          aria-labelledby={labelledRange ? `${labelledBy} ${thumbLabelId}-${i}` : labelledBy}
           className="group/thumb relative block size-4 cursor-grab rounded-full border-2 border-background-default bg-background-inverse shadow-xs outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-background-inverse-secondary focus-visible:shadow-focus active:cursor-grabbing active:bg-background-inverse-secondary data-[disabled]:cursor-not-allowed"
         >
+          {labelledRange && <span id={`${thumbLabelId}-${i}`} className="sr-only">{thumbLabels[i]}</span>}
           {showValueFlag && dragging && i === values.length - 1 && (
             <span
               data-slot="slider-value-flag"
