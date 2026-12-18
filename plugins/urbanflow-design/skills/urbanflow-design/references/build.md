@@ -40,6 +40,15 @@ If none of these covers the screen, build it anyway and label the frame "No live
 - `references/principles.md` — SKILL.md plus `tokens.md`, `components.md`, `patterns.md`; `domain-glossary.md` for copy.
 - For each DS component you'll use, check its props in `components.md` (or its `.d.ts` via `reading-the-ds.md`) so variants and states are real.
 
+## Step 3b — Design system first (before you draw anything)
+
+For every element you're about to make (a card, menu, row, badge, field, icon or panel), search the Flow DS first: `search_design_system`, plus the Flow DS file's Components and ↪ feature pages. Also check existing frames in the target file for a similar pattern.
+- **A match exists:** use a linked instance. If it doesn't quite fit, propose a change to the DS component (a new property or variant) instead of detaching it or building a look-alike.
+- **No match:** build it from DS parts and keep it as a local component in the file's Local components section.
+- **Tokens everywhere:** bind colour, spacing (padding and gap), radius, stroke, shadow (effect styles) and type (text styles) to DS variables and styles. Raw values are allowed only for a frame's own width and height, and for positions.
+- **Icons:** use Flow DS icons wherever one fits. When none does, put the Flow `placeholder` icon in the design and don't add a new icon yet. Find a suitable Phosphor icon (regular, matching Flow's stroke weight) and send it to Pei Ning to approve before it goes on the Flow icons page.
+- **Flag it:** in the reply, list everything that isn't from the DS: local components you made, any raw value other than frame size, placeholder icons waiting for approval, and any DS component you changed or want changed.
+
 ## Step 4 — Build in Figma
 
 Follow `references/build/figma-build.md` (load the `figma:figma-use` and `figma:figma-generate-design` skills first — mandatory before `use_figma`). Always:
@@ -50,7 +59,7 @@ Follow `references/build/figma-build.md` (load the `figma:figma-use` and `figma:
 - Show the states the change creates (empty, loading/running, stale, error, success, disabled).
 - Name frames `Area / NN Step / State` (e.g. `Analysis / 02 Results / Stale`); a new step between two live ones gets a letter (`02b Target`).
 - Auto layout for every container. Never use a rectangle, empty frame or spacer to make space — use padding, gap or spacing mode Auto (space-between). Keep padding even and bind it to `spacing/*`.
-- Icons: Flow icons first; when Flow has none, use Tabler outline or Phosphor regular/semibold at the specified optical weight and add it to the Flow Icons page before use (see `references/build/figma-build.md` step 5).
+- Icons: Flow icons first. A missing one gets the Flow `placeholder` icon and a suggested Phosphor icon sent to Pei Ning; only after she approves is it added to the Flow Icons page (see Step 3b and `references/build/figma-build.md` step 5).
 - One Section per request titled `<Area> · <feature> (exploration – not final design)`.
 - Put notes directly **under the most relevant frame**, never to its right. Arrange annotation cards manually on the canvas; annotation-note rows are not auto layout. Move the next frame row down so nothing overlaps.
 - Do not restate visual details already visible in Figma. Notes cover requirements, behaviour, logic, data, copy, changed-from-current decisions, engineering effort and open questions. Document visual tokens only for an exception or a non-obvious constraint.
@@ -74,6 +83,7 @@ Fix what you can; list the rest as open questions.
 Reply in chat with at most:
 - One line: what you made, where (Figma link / artifact card), and which live source it's built on
 - Live vs DS differences (if any)
+- Not from the DS: local components, raw values beyond frame size, placeholder icons with the suggested Phosphor icon for each, and DS components changed or proposed
 - New/changed copy (if any)
 - Open questions / placeholders, each with an owner (Pei Ning / PM / eng)
 - One next-step offer ("want the HTML prototype too?" or "ready for handoff notes?")
