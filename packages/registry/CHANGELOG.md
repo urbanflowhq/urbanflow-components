@@ -1,5 +1,11 @@
 # @urbanflow/registry
 
+## 1.3.1
+
+### Patch Changes
+
+- de45688: Slider thumbs now announce their field label. Range sliders also announce which thumb is focused.
+
 ## 1.3.0
 
 ### Minor Changes
